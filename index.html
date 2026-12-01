@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Akhter Hossen Badal|Software Engineer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { bg: 'var(--bg)', surf: 'var(--surf)', ink: 'var(--ink)', mute: 'var(--mute)', line: 'var(--line)', brand: 'var(--brand)', brandink: 'var(--brandink)' },
+          fontFamily: { head: ['"Bricolage Grotesque"', 'Georgia', 'sans-serif'], body: ['"Instrument Sans"', 'system-ui', 'sans-serif'] }
+        }
+      }
+    }
+  </script>
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --surf: #ffffff;
+      --ink: #14213d;
+      --mute: #58627a;
+      --line: #dde3ef;
+      --brand: #2b4bff;
+      --brandink: #ffffff;
+      --code: #0f1a33;
+      color-scheme: light;
+      box-sizing: border-box;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px)
+    }
+
+    @media (prefers-color-scheme:dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0c1222;
+        --surf: #141c33;
+        --ink: #eef2ff;
+        --mute: #9aa6c4;
+        --line: #243052;
+        --brand: #7d96ff;
+        --brandink: #0c1222;
+        --code: #070b17;
+        color-scheme: dark
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #0c1222;
+      --surf: #141c33;
+      --ink: #eef2ff;
+      --mute: #9aa6c4;
+      --line: #243052;
+      --brand: #7d96ff;
+      --brandink: #0c1222;
+      --code: #070b17;
+      color-scheme: dark
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 5rem
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Instrument Sans", system-ui, sans-serif;
+      line-height: 1.65
+    }
+
+    h1,
+    h2,
+    h3 {
+      font-family: "Bricolage Grotesque", Georgia, sans-serif;
+      letter-spacing: -.02em;
+      line-height: 1.1
+    }
+
+    .caret {
+      display: inline-block;
+      width: .55ch;
+      height: 1.1em;
+      background: var(--brand);
+      vertical-align: text-bottom;
+      animation: blink 1s steps(2) infinite
+    }
+
+    @keyframes blink {
+      50% {
+        opacity: 0
+      }
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--brand);
+      outline-offset: 3px;
+      border-radius: 6px
+    }
+
+    .hdr::before {
+      content: "";
+      position: fixed;
+      inset: 0 0 auto;
+      height: env(safe-area-inset-top, 0px);
+      background: var(--bg);
+      z-index: 49
+    }
+
+    .bg-surf {
+      background-color: color-mix(in srgb, var(--surf) 72%, transparent) !important;
+      backdrop-filter: blur(12px)
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background: radial-gradient(620px 420px at 88% 8%, color-mix(in srgb, var(--brand) 24%, transparent), transparent), radial-gradient(520px 420px at 4% 72%, color-mix(in srgb, #ff4fa3 15%, transparent), transparent)
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #07030f;
+      --surf: #150a2a;
+      --ink: #f4edff;
+      --mute: #b6a6d9;
+      --line: #3a1f6b;
+      --brand: #c26bff;
+      --brandink: #12041f;
+      --code: #0a0518
+    }
+
+    :root[data-theme="light"] {
+      --brand: #7b2cf5
+    }
+
+    .float {
+      animation: fl 6s ease-in-out infinite
+    }
+
+    @keyframes fl {
+      50% {
+        transform: translateY(-14px)
+      }
+    }
+
+    .ico {
+      width: 3.5rem;
+      height: 3.5rem;
+      color: var(--brand);
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.6;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      filter: drop-shadow(0 0 8px var(--brand))
+    }
+
+    .neon {
+      display: inline-block;
+      padding: .95rem 3.2rem;
+      font-weight: 700;
+      color: #fff;
+      background: linear-gradient(90deg, #8a1cff, #d04bff);
+      clip-path: polygon(0 0, 100% 0, 100% 68%, 92% 100%, 0 100%)
+    }
+
+    #floor line {
+      vector-effect: non-scaling-stroke
+    }
+
+    .mq {
+      display: flex;
+      width: max-content;
+      animation: mq 32s linear infinite
+    }
+
+    @keyframes mq {
+      to {
+        transform: translateX(-50%)
+      }
+    }
+
+    details summary {
+      cursor: pointer;
+      list-style: none
+    }
+
+    details summary::-webkit-details-marker {
+      display: none
+    }
+
+    details[open] summary span {
+      transform: rotate(45deg)
+    }
+
+    .card {
+      transition: transform .25s, border-color .25s, box-shadow .25s
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--brand);
+      box-shadow: 0 16px 40px -16px var(--brand)
+    }
+
+    #np {
+      box-shadow: -20px 0 60px -20px #0006
+    }
+
+    @media (prefers-reduced-motion:reduce) {
+      * {
+        animation: none !important;
+        scroll-behavior: auto !important;
+        transition: none !important
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <canvas id="bg" aria-hidden="true"
+    style="position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none"></canvas>
+  <div id="bar" style="position:fixed;top:0;left:0;height:3px;width:0;background:var(--brand);z-index:70"></div>
+
+  <header class="hdr sticky top-0 z-50 border-b border-line"
+    style="top:env(safe-area-inset-top,0px);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px)">
+    <nav class="mx-auto flex max-w-6xl items-center justify-between px-5 py-3" aria-label="Main">
+      <a href="#top" class="font-head text-xl font-extrabold">AHB<span class="text-brand">WEB</span></a>
+      <ul class="hidden items-center gap-7 text-sm font-medium md:flex">
+        <li><a class="hover:text-brand" href="#services">Services</a></li>
+        <li><a class="hover:text-brand" href="#skills">Skills</a></li>
+        <li><a class="hover:text-brand" href="#projects">Projects</a></li>
+        <li><a class="hover:text-brand" href="#experience">Experience</a></li>
+        <li><a class="hover:text-brand" href="#contact">Contact</a></li>
+      </ul>
+      <div class="flex items-center gap-2">
+        <button id="theme" class="grid h-10 w-10 place-items-center rounded-full border border-line bg-surf"
+          aria-label="Toggle light and dark theme">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
+          </svg>
+        </button>
+        <button id="menuBtn" class="grid h-10 w-10 place-items-center rounded-full border border-line bg-surf md:hidden"
+          aria-label="Open menu" aria-expanded="false" aria-controls="menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round">
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+      </div>
+    </nav>
+    <ul id="menu" class="hidden border-t border-line px-5 pb-4 text-base font-medium md:hidden">
+      <li><a class="block py-3" href="#services">Services</a></li>
+      <li><a class="block py-3" href="#skills">Skills</a></li>
+      <li><a class="block py-3" href="#quote">Estimate</a></li>
+      <li><a class="block py-3" href="#projects">Projects</a></li>
+      <li><a class="block py-3" href="#experience">Experience</a></li>
+      <li><a class="block py-3" href="#contact">Contact</a></li>
+    </ul>
+  </header>
+
+  <main id="top">
+    <!-- Neon hero -->
+    <section
+      class="relative isolate flex min-h-[100svh] flex-col items-center overflow-hidden px-5 pt-20 text-center sm:pt-24">
+      <svg id="floor" class="absolute inset-x-0 bottom-[10%] -z-10 h-[42%] w-full" viewBox="0 0 1200 300"
+        preserveAspectRatio="none" aria-hidden="true" style="stroke:var(--brand);stroke-width:1;opacity:.4"></svg>
+      <div class="absolute inset-x-0 bottom-0 -z-10 h-1/2"
+        style="background:linear-gradient(transparent,color-mix(in srgb,var(--brand) 28%,transparent))"></div>
+      <svg id="city" class="absolute inset-x-0 bottom-0 -z-10 w-full" style="height:clamp(150px,27vh,280px)"
+        viewBox="0 0 1200 260" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+      <svg class="ico float absolute left-[8%] top-[24%] hidden sm:block" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M4 3l1.6 17L12 22l6.4-2L20 3z" />
+        <path d="M8 8h8M8.5 12h7l-.5 4-3 1-3-1" />
+      </svg>
+      <svg class="ico float absolute right-[9%] top-[20%]" style="animation-delay:-2s" viewBox="0 0 24 24"
+        aria-hidden="true">
+        <ellipse cx="12" cy="12" rx="10" ry="4" />
+        <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)" />
+        <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)" />
+        <circle cx="12" cy="12" r="1.4" />
+      </svg>
+      <svg class="ico float absolute left-[5%] top-[44%] hidden md:block" style="animation-delay:-4s"
+        viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16" />
+      </svg>
+      <svg class="ico float absolute right-[7%] top-[42%] hidden sm:block" style="animation-delay:-1s"
+        viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 2l9 5v10l-9 5-9-5V7z" />
+        <path d="M9 9v6M9 9l6 6M15 9v6" />
+      </svg>
+      <p class="mt-6 rounded-full border border-line bg-surf px-4 py-1 text-sm text-mute">Full stack web developer ·
+        Open to work</p>
+      <h1 class="mt-6 max-w-4xl text-5xl font-extrabold sm:text-6xl lg:text-7xl"
+        style="text-shadow:0 0 36px color-mix(in srgb,var(--brand) 55%,transparent)">Let’s Build_Your Next Idea</h1>
+      <p class="mt-6 max-w-xl text-mute sm:text-lg">I’m Alex. I turn ideas into fast, secure and beautiful web apps,
+        from the database to the last pixel.</p>
+      <a href="#projects" class="mt-9" style="filter:drop-shadow(0 0 14px var(--brand))"><span
+          class="neon">Explore</span></a>
+    </section>
+
+    <!-- About -->
+    <section class="mx-auto grid max-w-6xl items-center gap-12 px-5 py-16 md:py-24 lg:grid-cols-2">
+      <div>
+        <p
+          class="mb-4 inline-flex items-center gap-2 rounded-full border border-line bg-surf px-3 py-1 text-sm text-mute">
+          <span class="h-2 w-2 rounded-full bg-green-500"></span>Available for new projects
+        </p>
+        <h2 id="about" class="text-4xl font-extrabold sm:text-5xl">Full stack, from database to pixel.</h2>
+        <p class="mt-6 max-w-xl text-lg text-mute">I’m Alex, a full stack web developer. I design APIs, ship fast React
+          interfaces, and keep both running smoothly in production.</p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="#projects"
+            class="rounded-full bg-brand px-6 py-3 font-semibold text-brandink transition hover:opacity-90">See my
+            work</a>
+          <a href="#contact"
+            class="rounded-full border border-line bg-surf px-6 py-3 font-semibold transition hover:border-brand">Hire
+            me</a>
+        </div>
+      </div>
+      <div class="overflow-hidden rounded-2xl border border-line shadow-xl" style="background:var(--code)"
+        aria-label="Code sample">
+        <div class="flex items-center gap-2 border-b px-4 py-3" style="border-color:#ffffff1f"><i
+            class="h-3 w-3 rounded-full bg-red-400"></i><i class="h-3 w-3 rounded-full bg-yellow-400"></i><i
+            class="h-3 w-3 rounded-full bg-green-400"></i><span class="ml-3 text-xs"
+            style="color:#9aa6c4">developer.js</span></div>
+        <pre class="min-h-[17rem] overflow-x-auto p-5 text-[13px] leading-7 sm:text-sm"
+          style="color:#dbe4ff;font-family:ui-monospace,Menlo,Consolas,monospace"><code id="code"></code><span class="caret"></span></pre>
+      </div>
+    </section>
+
+    <!-- Stats -->
+    <section class="mx-auto grid max-w-6xl grid-cols-2 gap-4 px-5 pb-16 md:grid-cols-4">
+      <div class="card rounded-2xl border border-line bg-surf p-5 text-center">
+        <p class="font-head text-4xl font-extrabold"><span data-count="6">6</span>+</p>
+        <p class="text-sm text-mute">Years of experience</p>
+      </div>
+      <div class="card rounded-2xl border border-line bg-surf p-5 text-center">
+        <p class="font-head text-4xl font-extrabold"><span data-count="40">40</span>+</p>
+        <p class="text-sm text-mute">Projects shipped</p>
+      </div>
+      <div class="card rounded-2xl border border-line bg-surf p-5 text-center">
+        <p class="font-head text-4xl font-extrabold"><span data-count="25">25</span>+</p>
+        <p class="text-sm text-mute">Happy clients</p>
+      </div>
+      <div class="card rounded-2xl border border-line bg-surf p-5 text-center">
+        <p class="font-head text-4xl font-extrabold"><span data-count="15">15</span></p>
+        <p class="text-sm text-mute">Open-source packages</p>
+      </div>
+    </section>
+
+    <!-- Marquee -->
+    <div class="overflow-hidden border-y border-line py-4" aria-hidden="true">
+      <div id="mq" class="mq font-head text-2xl font-bold text-mute"></div>
+    </div>
+
+    <!-- Services -->
+    <section id="services" class="mx-auto max-w-6xl px-5 py-16 md:py-20">
+      <h2 class="text-3xl font-bold sm:text-4xl">What I can build for you</h2>
+      <div id="svc" class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3"></div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills" class="border-y border-line bg-surf">
+      <div class="mx-auto max-w-6xl px-5 py-16 md:py-20">
+        <h2 class="text-3xl font-bold sm:text-4xl">The stack I work with every day</h2>
+        <p class="mt-3 max-w-xl text-mute">Pick a layer to see the tools I reach for.</p>
+        <div class="mt-8 flex flex-wrap gap-2" role="tablist" id="skillTabs"></div>
+        <div id="skillBody" class="mt-6 grid gap-6 md:grid-cols-[1fr_2fr]" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- Process -->
+    <section class="border-y border-line bg-surf">
+      <div class="mx-auto max-w-6xl px-5 py-16 md:py-20">
+        <h2 class="text-3xl font-bold sm:text-4xl">How we work together</h2>
+        <ol id="steps" class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4"></ol>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects" class="mx-auto max-w-6xl px-5 py-16 md:py-20">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <h2 class="text-3xl font-bold sm:text-4xl">Selected projects</h2>
+        <div class="flex flex-wrap gap-2" id="filters"></div>
+      </div>
+      <div id="grid" class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3"></div>
+    </section>
+
+    <!-- Experience -->
+    <section id="experience" class="border-y border-line bg-surf">
+      <div class="mx-auto max-w-3xl px-5 py-16 md:py-20">
+        <h2 class="text-3xl font-bold sm:text-4xl">Where I’ve worked</h2>
+        <ol class="mt-10 space-y-8 border-l-2 border-line pl-6">
+          <li class="relative"><span class="absolute -left-[33px] top-2 h-3 w-3 rounded-full bg-brand"></span>
+            <p class="text-sm text-mute">2023 – Present</p>
+            <h3 class="text-xl font-bold">Senior Full Stack Developer, Northwind Labs</h3>
+            <p class="mt-2 text-mute">Lead a team of four building a logistics platform. Cut page load time by 58% and
+              moved the API to a typed Node.js service.</p>
+          </li>
+          <li class="relative"><span class="absolute -left-[33px] top-2 h-3 w-3 rounded-full bg-brand"></span>
+            <p class="text-sm text-mute">2020 – 2023</p>
+            <h3 class="text-xl font-bold">Web Developer, Brightside Studio</h3>
+            <p class="mt-2 text-mute">Delivered 20+ client sites and web apps with React, Laravel and PostgreSQL, from
+              first sketch to launch.</p>
+          </li>
+          <li class="relative"><span class="absolute -left-[33px] top-2 h-3 w-3 rounded-full bg-brand"></span>
+            <p class="text-sm text-mute">2018 – 2020</p>
+            <h3 class="text-xl font-bold">Junior Developer, Pixel Foundry</h3>
+            <p class="mt-2 text-mute">Built responsive interfaces and REST endpoints, and learned how to review code
+              properly.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="mx-auto max-w-6xl px-5 py-16 md:py-20">
+      <h2 class="text-3xl font-bold sm:text-4xl">What clients say</h2>
+      <div id="quotes" class="mt-8 grid gap-5 md:grid-cols-3"></div>
+    </section>
+
+    <!-- Estimate -->
+    <section id="quote" class="border-y border-line bg-surf">
+      <div class="mx-auto max-w-4xl px-5 py-16 md:py-20">
+        <h2 class="text-3xl font-bold sm:text-4xl">Estimate your project</h2>
+        <p class="mt-3 text-mute">Choose what you need and get a rough budget in seconds.</p>
+        <div class="mt-8 grid gap-6 md:grid-cols-2">
+          <div class="space-y-5">
+            <div><label for="qType" class="mb-1 block text-sm font-medium">Project type</label>
+              <select id="qType" class="w-full rounded-lg border border-line bg-bg px-4 py-3">
+                <option value="400">Landing page</option>
+                <option value="900">Business website</option>
+                <option value="2500" selected>Web app</option>
+                <option value="3000">Online store</option>
+              </select>
+            </div>
+            <div><label for="qPages" class="mb-1 block text-sm font-medium">Pages or screens: <b
+                  id="qPagesV">5</b></label>
+              <input id="qPages" type="range" min="1" max="30" value="5" class="w-full"
+                style="accent-color:var(--brand)">
+            </div>
+            <fieldset>
+              <legend class="mb-2 text-sm font-medium">Extra features</legend>
+              <div class="grid gap-2 text-sm">
+                <label class="flex items-center gap-2"><input type="checkbox" class="q" value="600"
+                    style="accent-color:var(--brand)"> Login and user accounts</label>
+                <label class="flex items-center gap-2"><input type="checkbox" class="q" value="800"
+                    style="accent-color:var(--brand)"> Online payments</label>
+                <label class="flex items-center gap-2"><input type="checkbox" class="q" value="1200"
+                    style="accent-color:var(--brand)"> Admin dashboard</label>
+                <label class="flex items-center gap-2"><input type="checkbox" class="q" value="500"
+                    style="accent-color:var(--brand)"> Blog with content editor</label>
+              </div>
+            </fieldset>
+          </div>
+          <div class="grid place-content-center gap-2 rounded-2xl border border-line p-6 text-center"
+            aria-live="polite">
+            <p class="text-sm text-mute">Estimated budget</p>
+            <p id="qOut" class="font-head text-4xl font-extrabold"></p>
+            <p class="text-sm text-mute">Delivery time: <span id="qWeeks"></span></p>
+            <a href="#contact" class="mx-auto mt-3 rounded-full bg-brand px-6 py-3 font-semibold text-brandink">Discuss
+              this project</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="mx-auto max-w-3xl px-5 py-16 md:py-20">
+      <h2 class="text-3xl font-bold sm:text-4xl">Common questions</h2>
+      <div id="faq" class="mt-8 space-y-3"></div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="mx-auto grid max-w-6xl gap-10 px-5 py-16 md:py-20 lg:grid-cols-2">
+      <div>
+        <h2 class="text-3xl font-bold sm:text-4xl">Have a project in mind?</h2>
+        <p class="mt-4 max-w-md text-mute">Tell me what you’re building and when you need it. I reply within one working
+          day.</p>
+        <p class="mt-6"><a class="font-semibold text-brand underline underline-offset-4"
+            href="mailto:hello@alex.dev">hello@alex.dev</a></p>
+      </div>
+      <form id="form" novalidate class="space-y-4 rounded-2xl border border-line bg-surf p-6">
+        <div><label for="name" class="mb-1 block text-sm font-medium">Name</label>
+          <input id="name" class="w-full rounded-lg border border-line bg-bg px-4 py-3" autocomplete="name">
+          <p class="err mt-1 hidden text-sm text-red-500"></p>
+        </div>
+        <div><label for="email" class="mb-1 block text-sm font-medium">Email</label>
+          <input id="email" type="email" class="w-full rounded-lg border border-line bg-bg px-4 py-3"
+            autocomplete="email">
+          <p class="err mt-1 hidden text-sm text-red-500"></p>
+        </div>
+        <div><label for="msg" class="mb-1 block text-sm font-medium">Message</label>
+          <textarea id="msg" rows="4" class="w-full rounded-lg border border-line bg-bg px-4 py-3"></textarea>
+          <p class="err mt-1 hidden text-sm text-red-500"></p>
+        </div>
+        <button
+          class="w-full rounded-full bg-brand px-6 py-3 font-semibold text-brandink transition hover:opacity-90">Send
+          message</button>
+        <p id="ok" class="hidden rounded-lg border border-green-500 p-3 text-sm" role="status">Message sent. I’ll reply
+          within one working day.</p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="border-t border-line">
+    <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-5 py-8 text-sm text-mute">
+      <p>© <span id="yr"></span> Alex Rahman. Built with HTML, Tailwind CSS and JavaScript.</p>
+      <p class="flex gap-5"><a class="hover:text-brand" href="#">GitHub</a><a class="hover:text-brand"
+          href="#">LinkedIn</a><a class="hover:text-brand" href="#top">Back to top</a></p>
+    </div>
+  </footer>
+
+  <button id="npBtn"
+    class="fixed right-5 z-50 flex items-center gap-2 rounded-full bg-brand px-5 py-3 font-semibold text-brandink shadow-xl transition hover:scale-105"
+    style="bottom:calc(1.25rem + env(safe-area-inset-bottom,0px))" aria-controls="np">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z" />
+    </svg>Notepad</button>
+  <aside id="np"
+    class="fixed right-0 top-0 z-[60] flex h-full w-full max-w-sm translate-x-full flex-col gap-3 border-l border-line bg-bg p-4 transition-transform duration-300"
+    style="padding-top:calc(1rem + env(safe-area-inset-top,0px));padding-bottom:calc(1rem + env(safe-area-inset-bottom,0px))"
+    aria-label="Notepad">
+    <div class="flex items-center justify-between">
+      <h2 class="text-2xl font-bold">Notepad</h2><button id="npClose"
+        class="grid h-10 w-10 place-items-center rounded-full border border-line" aria-label="Close notepad">✕</button>
+    </div>
+    <div class="flex gap-2"><select id="npSel" aria-label="Choose note"
+        class="min-w-0 flex-1 rounded-lg border border-line bg-surf px-3 py-2"></select><button id="npNew"
+        class="rounded-lg bg-brand px-3 py-2 text-sm font-semibold text-brandink">New note</button></div>
+    <textarea id="npText" aria-label="Note text"
+      placeholder="Jot down ideas, to-dos or project requirements. Notes save in this browser."
+      class="w-full flex-1 resize-none rounded-xl border border-line bg-surf p-4 leading-7"></textarea>
+    <div class="flex items-center justify-between text-sm text-mute"><span id="npCount">0 words</span><span id="npStat"
+        role="status"></span></div>
+    <div class="flex gap-2"><button id="npCopy"
+        class="flex-1 rounded-lg border border-line bg-surf px-3 py-2 text-sm font-semibold">Copy text</button><button
+        id="npDel"
+        class="flex-1 rounded-lg border border-line bg-surf px-3 py-2 text-sm font-semibold text-red-500">Delete
+        note</button></div>
+  </aside>
+
+  <script>
+    const $ = s => document.querySelector(s);
+    const root = document.documentElement;
+
+    // Theme
+    try { const t = localStorage.getItem('theme'); if (t) root.dataset.theme = t; } catch (e) { }
+    $('#theme').onclick = () => {
+      const dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme:dark)').matches;
+      root.dataset.theme = dark ? 'light' : 'dark';
+      try { localStorage.setItem('theme', root.dataset.theme); } catch (e) { }
+    };
+
+    // Mobile menu
+    const mb = $('#menuBtn'), menu = $('#menu');
+    mb.onclick = () => { const o = menu.classList.toggle('hidden'); mb.setAttribute('aria-expanded', String(!o)); };
+    menu.querySelectorAll('a').forEach(a => a.onclick = () => { menu.classList.add('hidden'); mb.setAttribute('aria-expanded', 'false'); });
+    $('#yr').textContent = new Date().getFullYear();
+
+    // Hero typing
+    const lines = `const developer = {
+  name: "Alex Rahman",
+  role: "Full Stack Developer",
+  frontend: ["React", "Tailwind", "TypeScript"],
+  backend: ["Node.js", "Laravel", "PostgreSQL"],
+  shipsOnTime: true,
+};
+
+developer.build("your next idea");`;
+    const code = $('#code');
+    if (matchMedia('(prefers-reduced-motion:reduce)').matches) code.textContent = lines;
+    else { let i = 0; (function type() { code.textContent = lines.slice(0, ++i); if (i < lines.length) setTimeout(type, 28); })(); }
+
+    // Skills
+    const skills = {
+      Frontend: ['Layers that people see and touch.', ['HTML5 & CSS3', 'Tailwind CSS', 'JavaScript (ES2023)', 'TypeScript', 'React & Next.js', 'Accessibility']],
+      Backend: ['Servers, APIs and business logic.', ['Node.js & Express', 'Laravel & PHP', 'REST & GraphQL', 'Authentication', 'Python', 'Testing']],
+      Data: ['Storing and querying data well.', ['PostgreSQL', 'MySQL', 'MongoDB', 'Redis', 'Prisma ORM', 'Schema design']],
+      DevOps: ['Getting code live and keeping it there.', ['Git & GitHub Actions', 'Docker', 'AWS & Vercel', 'Nginx', 'Monitoring', 'CI/CD']]
+    };
+    const tabs = $('#skillTabs'), body = $('#skillBody');
+    function showSkill(k) {
+      tabs.querySelectorAll('button').forEach(b => { const on = b.dataset.k === k; b.setAttribute('aria-selected', on); b.className = 'rounded-full border px-5 py-2 text-sm font-semibold transition ' + (on ? 'border-brand bg-brand text-brandink' : 'border-line hover:border-brand'); });
+      body.innerHTML = `<p class="font-head text-2xl font-bold">${skills[k][0]}</p><ul class="grid grid-cols-2 gap-3 sm:grid-cols-3">${skills[k][1].map(s => `<li class="rounded-xl border border-line bg-bg px-4 py-3 text-sm font-medium">${s}</li>`).join('')}</ul>`;
+    }
+    Object.keys(skills).forEach(k => { const b = document.createElement('button'); b.role = 'tab'; b.dataset.k = k; b.textContent = k; b.onclick = () => showSkill(k); tabs.append(b); });
+    showSkill('Frontend');
+
+    // Projects
+    const projects = [
+      { t: 'ShipTrack', c: 'Full stack', d: 'Real-time shipment tracking dashboard with live maps and role-based access.', s: ['React', 'Node.js', 'PostgreSQL'] },
+      { t: 'Cartly', c: 'Full stack', d: 'Headless storefront with Stripe checkout and an admin panel for inventory.', s: ['Next.js', 'Stripe', 'MongoDB'] },
+      { t: 'Foliobase', c: 'Frontend', d: 'Drag-and-drop portfolio builder with themes and one-click export.', s: ['TypeScript', 'Tailwind'] },
+      { t: 'Pingboard', c: 'Backend', d: 'Uptime monitoring API that checks 10,000 endpoints a minute and sends alerts.', s: ['Node.js', 'Redis', 'Docker'] },
+      { t: 'Recipe Atlas', c: 'Frontend', d: 'Searchable recipe app that works offline and installs on phones.', s: ['JavaScript', 'PWA'] },
+      { t: 'LedgerLite', c: 'Backend', d: 'Invoicing REST API with PDF generation and webhooks.', s: ['Laravel', 'MySQL'] }
+    ];
+    const cats = ['All', 'Full stack', 'Frontend', 'Backend'];
+    const grid = $('#grid'), filters = $('#filters');
+    function render(f) {
+      filters.querySelectorAll('button').forEach(b => { const on = b.textContent === f; b.setAttribute('aria-pressed', on); b.className = 'rounded-full border px-4 py-1.5 text-sm font-medium transition ' + (on ? 'border-brand bg-brand text-brandink' : 'border-line bg-surf hover:border-brand'); });
+      grid.innerHTML = projects.filter(p => f === 'All' || p.c === f).map(p => `
+    <article class="card flex flex-col rounded-2xl border border-line bg-surf p-6">
+      <p class="text-sm text-mute">${p.c}</p>
+      <h3 class="mt-1 text-2xl font-bold">${p.t}</h3>
+      <p class="mt-3 flex-1 text-mute">${p.d}</p>
+      <ul class="mt-5 flex flex-wrap gap-2">${p.s.map(s => `<li class="rounded-md bg-bg px-2.5 py-1 text-xs font-medium">${s}</li>`).join('')}</ul>
+      <div class="mt-5 flex gap-4 text-sm font-semibold text-brand"><a href="#" class="underline underline-offset-4">Live demo</a><a href="#" class="underline underline-offset-4">Source code</a></div>
+    </article>`).join('');
+    }
+    cats.forEach(c => { const b = document.createElement('button'); b.textContent = c; b.onclick = () => render(c); filters.append(b); });
+    render('All');
+
+    // Contact form validation
+    $('#form').addEventListener('submit', e => {
+      e.preventDefault();
+      const rules = [
+        ['#name', v => v.trim().length >= 2, 'Enter your name.'],
+        ['#email', v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v), 'Enter a valid email address, like you@example.com.'],
+        ['#msg', v => v.trim().length >= 10, 'Write at least 10 characters about your project.']
+      ];
+      let ok = true;
+      rules.forEach(([sel, test, msg]) => {
+        const el = $(sel), err = el.nextElementSibling, bad = !test(el.value);
+        err.textContent = bad ? msg : ''; err.classList.toggle('hidden', !bad);
+        el.setAttribute('aria-invalid', bad); if (bad) ok = false;
+      });
+      $('#ok').classList.toggle('hidden', !ok);
+      if (ok) e.target.reset();
+    });
+
+    // Animated particle background
+    const cv = $('#bg'), cx = cv.getContext('2d'), still = matchMedia('(prefers-reduced-motion:reduce)').matches;
+    let W, H, pts = [], mx = -999, my = -999, col = '#2b4bff', fr = 0;
+    function size() { const d = devicePixelRatio || 1; W = innerWidth; H = innerHeight; cv.width = W * d; cv.height = H * d; cx.setTransform(d, 0, 0, d, 0, 0); pts = Array.from({ length: Math.min(90, Math.floor(W * H / 16000)) }, () => ({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .35, vy: (Math.random() - .5) * .35 })); }
+    function line(a, b, al) { cx.globalAlpha = al; cx.beginPath(); cx.moveTo(a.x, a.y); cx.lineTo(b.x, b.y); cx.stroke(); }
+    function tick() {
+      if (fr++ % 60 === 0) col = getComputedStyle(root).getPropertyValue('--brand').trim() || col;
+      cx.clearRect(0, 0, W, H); cx.fillStyle = col; cx.strokeStyle = col;
+      for (const p of pts) { if (!still) { p.x += p.vx; p.y += p.vy; if (p.x < 0 || p.x > W) p.vx *= -1; if (p.y < 0 || p.y > H) p.vy *= -1; } cx.globalAlpha = .6; cx.beginPath(); cx.arc(p.x, p.y, 1.6, 0, 6.283); cx.fill(); }
+      for (let i = 0; i < pts.length; i++) {
+        const a = pts[i];
+        for (let j = i + 1; j < pts.length; j++) { const b = pts[j], d = Math.hypot(a.x - b.x, a.y - b.y); if (d < 130) line(a, b, (1 - d / 130) * .35); }
+        const dm = Math.hypot(a.x - mx, a.y - my); if (dm < 160) line(a, { x: mx, y: my }, (1 - dm / 160) * .6);
+      }
+      if (!still) requestAnimationFrame(tick);
+    }
+    addEventListener('resize', () => { size(); still && tick(); });
+    addEventListener('pointermove', e => { mx = e.clientX; my = e.clientY; });
+    size(); tick();
+
+    // Scroll progress, active nav link, counters
+    addEventListener('scroll', () => { const h = root.scrollHeight - innerHeight; $('#bar').style.width = (h > 0 ? scrollY / h * 100 : 0) + '%'; }, { passive: true });
+    const links = [...document.querySelectorAll('nav ul a')];
+    const so = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) links.forEach(a => a.classList.toggle('text-brand', a.getAttribute('href') === '#' + e.target.id)); }), { rootMargin: '-45% 0px -50% 0px' });
+    ['services', 'skills', 'projects', 'experience', 'quote', 'contact'].forEach(id => so.observe($('#' + id)));
+    const co = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting) return; co.unobserve(e.target); const t = +e.target.dataset.count;
+      if (still) { e.target.textContent = t; return; }
+      let s = null; const step = ts => { s ??= ts; const k = Math.min((ts - s) / 1200, 1); e.target.textContent = Math.round(t * k); if (k < 1) requestAnimationFrame(step); }; requestAnimationFrame(step);
+    }), { threshold: .6 });
+    document.querySelectorAll('[data-count]').forEach(el => { el.textContent = 0; co.observe(el); });
+
+    // Notepad
+    const np = $('#np'), ta = $('#npText'), sel = $('#npSel'), st = $('#npStat');
+    let notes = [{ text: '' }], cur = 0;
+    try { const s = JSON.parse(localStorage.getItem('notes') || 'null'); if (Array.isArray(s) && s.length) notes = s; } catch (e) { }
+    const label = n => (n.text.trim().split('\n')[0] || 'Untitled note').slice(0, 30);
+    const save = () => { try { localStorage.setItem('notes', JSON.stringify(notes)); st.textContent = 'Saved'; } catch (e) { st.textContent = 'Could not save in this browser'; } };
+    const count = () => { const w = ta.value.trim() ? ta.value.trim().split(/\s+/).length : 0; $('#npCount').textContent = w + (w === 1 ? ' word' : ' words'); };
+    function load() { sel.replaceChildren(...notes.map((n, i) => new Option(label(n), i))); sel.value = cur; ta.value = notes[cur].text; count(); }
+    function setNp(open) { np.classList.toggle('translate-x-full', !open); np.inert = !open; $('#npBtn').setAttribute('aria-expanded', open); if (open) ta.focus(); }
+    np.inert = true; load();
+    $('#npBtn').onclick = () => setNp(true); $('#npClose').onclick = () => setNp(false);
+    addEventListener('keydown', e => { if (e.key === 'Escape') setNp(false); });
+    ta.oninput = () => { notes[cur].text = ta.value; sel.options[cur].text = label(notes[cur]); count(); save(); };
+    sel.onchange = () => { cur = +sel.value; load(); };
+    $('#npNew').onclick = () => { notes.push({ text: '' }); cur = notes.length - 1; load(); save(); ta.focus(); };
+    $('#npDel').onclick = () => { if (notes.length > 1) notes.splice(cur, 1); else notes[0].text = ''; cur = Math.min(cur, notes.length - 1); load(); save(); st.textContent = 'Note deleted'; };
+    $('#npCopy').onclick = () => { (navigator.clipboard ? navigator.clipboard.writeText(ta.value) : Promise.reject()).then(() => st.textContent = 'Copied to clipboard').catch(() => { ta.select(); st.textContent = 'Press Ctrl+C to copy'; }); };
+
+    // Neon skyline and grid floor
+    let seed = 7; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+    let c = '<defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b13cff"/><stop offset="1" stop-color="#2a0b5e"/></linearGradient><linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a3bff"/><stop offset="1" stop-color="#14083a"/></linearGradient></defs>';
+    for (let x = 0; x < 1200;) {
+      const w = 30 + rnd() * 50, h = 40 + rnd() * 170;
+      c += `<rect x="${x}" y="${260 - h}" width="${w}" height="${h}" fill="url(#${rnd() > .55 ? 'g2' : 'g1'})"/>`;
+      for (let k = 0; k < h / 14; k++)if (rnd() > .5) c += `<rect x="${(x + 4 + rnd() * (w - 12)).toFixed(1)}" y="${260 - h + 6 + k * 14}" width="6" height="2" fill="${rnd() > .8 ? '#3ef0ff' : '#ffe66b'}" opacity=".7"/>`;
+      x += w + 2 + rnd() * 6;
+    }
+    $('#city').innerHTML = c;
+    let g = ''; for (let i = -10; i <= 10; i++)g += `<line x1="${600 + i * 12}" y1="0" x2="${600 + i * 140}" y2="300"/>`;
+    for (let j = 1; j <= 6; j++) { const y = 300 * (j / 6) ** 2; g += `<line x1="0" y1="${y}" x2="1200" y2="${y}"/>`; }
+    $('#floor').innerHTML = g;
+
+    // Marquee
+    $('#mq').innerHTML = Array(2).fill(['HTML5', 'CSS3', 'Tailwind', 'JavaScript', 'TypeScript', 'React', 'Next.js', 'Node.js', 'Laravel', 'PostgreSQL', 'MongoDB', 'Docker', 'AWS'].map(t => `<span class="px-6">${t} <span class="text-brand">✦</span></span>`).join('')).join('');
+
+    // Services, process, testimonials, FAQ
+    const card = 'card rounded-2xl border border-line bg-surf p-6';
+    $('#svc').innerHTML = [['Custom web apps', 'Dashboards, portals and SaaS tools built around how your team works.'], ['APIs and back ends', 'Secure REST and GraphQL services with clean documentation.'], ['Online stores', 'Fast shops with payments, stock tracking and order emails.'], ['Responsive design', 'Interfaces that look right on every phone, tablet and laptop.'], ['Speed and SEO', 'Faster loading, better Lighthouse scores and clean search markup.'], ['Care and support', 'Updates, bug fixes and monitoring after launch.']].map(([t, d]) => `<article class="${card}"><h3 class="text-xl font-bold">${t}</h3><p class="mt-2 text-mute">${d}</p></article>`).join('');
+    $('#steps').innerHTML = [['Discover', 'We talk goals, users and budget, then agree on a clear scope.'], ['Design', 'You review wireframes and a visual style before any code is written.'], ['Build', 'I ship working versions every week so you can test and comment.'], ['Launch', 'Deployment, training and a month of free support.']].map(([t, d], i) => `<li class="${card}"><p class="font-head text-3xl font-extrabold text-brand">${i + 1}</p><h3 class="mt-2 text-xl font-bold">${t}</h3><p class="mt-2 text-mute">${d}</p></li>`).join('');
+    $('#quotes').innerHTML = [['Alex rebuilt our booking system in six weeks. Bookings are up 40% and the site loads in under a second.', 'Maya Chen, Founder at Trailhead'], ['Clear updates, clean code and no surprises. The easiest developer I have hired.', 'Daniel Okafor, CTO at Northwind'], ['Our store now works perfectly on phones, and sales from mobile have doubled.', 'Sara Ahmed, Owner at Loomcraft']].map(([q, n]) => `<figure class="${card}"><blockquote class="text-mute">“${q}”</blockquote><figcaption class="mt-4 font-semibold">${n}</figcaption></figure>`).join('');
+    $('#faq').innerHTML = [['How long does a project take?', 'A landing page takes about one week. A full web app usually takes six to twelve weeks.'], ['Do you work with clients abroad?', 'Yes. I work remotely with clients in any time zone and share progress through weekly calls.'], ['Who owns the code?', 'You do. Everything is handed over in your own repository when the final payment is made.'], ['Can you fix or extend my existing site?', 'Yes. Send me the link or repository and I will review it and suggest a plan.'], ['What happens after launch?', 'You get a month of free support. After that, I offer monthly care plans.']].map(([q, a]) => `<details class="rounded-xl border border-line bg-surf p-5"><summary class="flex items-center justify-between gap-4 font-semibold">${q}<span class="text-2xl text-brand transition">+</span></summary><p class="mt-3 text-mute">${a}</p></details>`).join('');
+
+    // Estimate calculator
+    function est() {
+      const pages = +$('#qPages').value; $('#qPagesV').textContent = pages;
+      const t = +$('#qType').value + pages * 60 + [...document.querySelectorAll('.q:checked')].reduce((s, e) => s + +e.value, 0);
+      const r = n => (Math.round(n / 50) * 50).toLocaleString('en-US');
+      $('#qOut').textContent = '$' + r(t * .85) + ' – $' + r(t * 1.15);
+      const w = Math.max(1, Math.ceil(t / 700)); $('#qWeeks').textContent = w + (w === 1 ? ' week' : '–' + (w + 2) + ' weeks');
+    }
+    const qs = ['#qType', '#qPages'].map(s => $(s)); qs.forEach(e => e.oninput = est);
+    document.querySelectorAll('.q').forEach(e => e.onchange = est); est();
+  </script>
+</body>
+
+</html>
